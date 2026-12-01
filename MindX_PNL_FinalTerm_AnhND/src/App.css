@@ -1,0 +1,244 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: 'Montserrat', sans-serif; 
+  background-color: #ffffff;             
+  color: #333333;                        
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+#root {
+  width: 100%;
+}
+
+.todo-container {
+  width: 100%;
+  max-width: 608px;
+  margin: 0 auto;   
+}
+
+
+
+.todo-container {
+  width: 100%;
+  max-width: 608px;
+}
+
+
+.todo-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: #333333;
+  margin-bottom: 36px;  
+}
+
+
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #bdbdbd;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  padding: 14px 0;
+  cursor: pointer;     
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 89px;
+  height: 4px;
+  background-color: #2f80ed;
+  border-radius: 4px 4px 0 0;
+}
+
+
+.add-form {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+
+.add-input {
+  flex: 1;
+  height: 56px;
+  padding: 0 16px;              
+  border: 1px solid #bdbdbd;
+  border-radius: 12px;          
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: whitesmoke;
+  outline: none;
+}
+
+
+.add-input::placeholder {
+  color: #828282;
+}
+
+
+.add-input:focus {
+  border-color: #2f80ed;
+}
+.add-btn {
+  width: 109px;
+  height: 56px;
+  background-color: #2f80ed;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0px 2px 6px rgba(127, 177, 243, 0.4);
+  transition: background-color 0.2s;
+}
+
+
+.add-btn:hover {
+  background-color: #1c6dd0;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.todo-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;              
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;         
+  user-select: none;
+}
+
+
+.todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #828282;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+
+.todo-checkbox:checked {
+  background-color: #2f80ed;
+  border-color: #2f80ed;
+}
+
+
+.todo-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid #ffffff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;  
+  color: #333333;
+}
+
+
+
+.delete-item-btn {
+  background: none;
+  border: none;
+  color: #bdbdbd;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;                 
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.delete-item-btn:hover {
+  color: #eb5757;               
+}
+.delete-all-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+.delete-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 124px;
+  height: 40px;
+  background-color: #eb5757;    
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.delete-all-btn:hover {
+  background-color: #d64545;    
+}
+
+.hidden {
+  display: none !important;
+}
